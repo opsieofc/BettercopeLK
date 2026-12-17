@@ -20,7 +20,18 @@ search:
 
 download:
   postPage:
-    button:
-      selector: "#btn-download"
-      attribute: data-link
-  method: GET
+    postId:
+      selector: "input#post_id"
+      attribute: value
+  request:
+    url: https://cineru.lk/cineru-api/cs_download
+    method: POST
+    headers:
+      Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+      X-Requested-With: XMLHttpRequest
+      Referer: "{{postPageUrl}}"
+    body:
+      action: cs_download
+      post_id: "{{postId}}"
+  response:
+    type: auto # JSON හෝ HTML/URL response එකට අනුව parser එකෙන් handle කරන්න
